@@ -1,0 +1,765 @@
+/* ==========================================================================
+   Scoped Full-Bleed Gate Intro & Sunset Hero Section
+   Palette:
+     Warm Beige:     #DFCFB6
+     Ivory:          #F7EBD8
+     Royal Burgundy: #511E30
+     Deep Burgundy:  #391421
+     Antique Gold:   #C49A50
+     Champagne Gold: #DFC38B
+     Cream Flowers:  #FFF8E9
+   ========================================================================== */
+
+/* ---------- Gate Intro (Full-Viewport 100vw x 100dvh Edge-to-Edge Photorealistic Entrance) ---------- */
+.gh-intro {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 50;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  outline: none;
+  background-color: #2A1914;
+}
+
+.gh-intro.gh-gone {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 1.1s ease, visibility 0s 1.1s;
+}
+
+.gh-photo-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1600px;
+  transform-style: preserve-3d;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.85s ease, transform 2.4s cubic-bezier(0.35, 0.05, 0.25, 1);
+}
+
+.gh-intro.gh-ready .gh-photo-stage {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gh-intro.gh-swinging .gh-photo-stage {
+  transform: scale(1.18);
+  transition: transform 2.4s cubic-bezier(0.38, 0.04, 0.26, 1);
+}
+
+.gh-gate-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.gh-center-glow {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 24%;
+  transform: translateX(-50%) scaleX(0.45);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 248, 233, 0.94) 0%,
+    rgba(223, 195, 139, 0.55) 42%,
+    rgba(223, 195, 139, 0) 76%
+  );
+  transition: opacity 0.7s ease, transform 1.8s cubic-bezier(0.25, 0.6, 0.2, 1);
+}
+
+.gh-intro.gh-untying .gh-center-glow,
+.gh-intro.gh-swinging .gh-center-glow {
+  opacity: 0.95;
+  transform: translateX(-50%) scaleX(1.35);
+}
+
+.gh-intro.gh-swinging .gh-center-glow {
+  opacity: 0;
+  transition: opacity 1.1s ease 0.9s, transform 1.8s ease;
+}
+
+.gh-door-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition:
+    transform 2.1s cubic-bezier(0.55, 0.05, 0.25, 1),
+    opacity 0.9s ease 1.15s;
+}
+
+.gh-door-panel.left {
+  clip-path: inset(0 50% 0 0);
+  -webkit-clip-path: inset(0 50% 0 0);
+  transform-origin: 0% 50%;
+}
+
+.gh-door-panel.right {
+  clip-path: inset(0 0 0 50%);
+  -webkit-clip-path: inset(0 0 0 50%);
+  transform-origin: 100% 50%;
+}
+
+.gh-intro.gh-swinging .gh-door-panel.left {
+  transform: rotateY(-104deg);
+  opacity: 0;
+}
+
+.gh-intro.gh-swinging .gh-door-panel.right {
+  transform: rotateY(104deg);
+  opacity: 0;
+}
+
+.gh-gate-closed-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  transition: opacity 0.72s ease;
+}
+
+.gh-intro.gh-untying .gh-gate-closed-layer,
+.gh-intro.gh-swinging .gh-gate-closed-layer {
+  opacity: 0;
+}
+
+.gh-sparkles {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 44%;
+  z-index: 5;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.gh-intro.gh-swinging .gh-sparkles {
+  opacity: 0;
+}
+
+.gh-fairy {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #FFF8E9;
+  box-shadow: 0 0 7px 2px rgba(223, 195, 139, 0.9);
+  animation: ghTwinkle 2.6s ease-in-out infinite;
+}
+
+@keyframes ghTwinkle {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.gh-tapw {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 13%;
+  z-index: 6;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.gh-intro.gh-ready .gh-tapw {
+  opacity: 1;
+  transition: opacity 1s ease 0.45s;
+}
+
+.gh-intro.gh-untying .gh-tapw,
+.gh-intro.gh-swinging .gh-tapw {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.gh-tap {
+  display: inline-block;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(26px, 4.8vw, 44px);
+  letter-spacing: 0.03em;
+  padding: 0 0.2em;
+  animation: ghTapPulse 2.4s ease-in-out infinite, ghShine 4s ease-in-out infinite alternate;
+}
+
+@keyframes ghTapPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.94;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+.gh-gold {
+  background-image: linear-gradient(
+    100deg,
+    #C49A50 0%,
+    #DFC38B 22%,
+    #FFF8E9 35%,
+    #DFC38B 50%,
+    #C49A50 68%,
+    #DFC38B 84%,
+    #C49A50 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(57, 20, 33, 0.78));
+}
+
+@keyframes ghShine {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/* ---------- Hero (Full-Bleed Edge-to-Edge Sunset Couple Composition) ---------- */
+.gh-hero {
+  position: relative;
+  width: 100vw;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 600px;
+  overflow: hidden;
+  background: #F7EBD8;
+}
+
+.gh-hero-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #F7EBD8;
+}
+
+.gh-scene {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.14);
+  transform-origin: 50% 55%;
+  filter: brightness(0.88) saturate(0.95);
+  transition: transform 3.6s cubic-bezier(0.2, 0.65, 0.2, 1), filter 3s ease;
+}
+
+.gh-hero.gh-awake .gh-scene {
+  transform: scale(1);
+  filter: none;
+}
+
+.gh-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #FFF8E9 0%, #F7EBD8 36%, #DFCFB6 74%, #F7EBD8 100%);
+}
+
+.gh-photo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 76%;
+  overflow: hidden;
+  background-color: #DFCFB6;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+}
+
+.gh-photo-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 100%;
+  animation: ghPhotoDrift 34s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+  .gh-photo {
+    inset: 0;
+    height: 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
+  }
+
+  .gh-photo-img {
+    object-position: 50% 34%;
+  }
+}
+
+@keyframes ghPhotoDrift {
+  0%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.04) translate3d(0, -1%, 0);
+  }
+}
+
+.gh-sun {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 4%;
+  height: 60%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 248, 233, 0.95),
+    rgba(223, 195, 139, 0.38) 50%,
+    rgba(223, 195, 139, 0) 75%
+  );
+  pointer-events: none;
+  animation: ghGlow 7s ease-in-out infinite;
+}
+
+@keyframes ghGlow {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.gh-bokeh {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gh-bk {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 233, 0.95),
+    rgba(223, 195, 139, 0.38) 55%,
+    rgba(223, 195, 139, 0) 72%
+  );
+  animation: ghFloatUp 12s linear infinite;
+  opacity: 0;
+}
+
+@keyframes ghFloatUp {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.8);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(18px, -120px) scale(1.15);
+  }
+}
+
+.gh-hero-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8%;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(81, 30, 48, 0), rgba(81, 30, 48, 0.58) 55%, #511E30);
+  pointer-events: none;
+}
+
+.gh-hero-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: calc(7vh + env(safe-area-inset-top)) 18px 0;
+  pointer-events: none;
+}
+
+@supports (height: 1svh) {
+  .gh-hero-content {
+    padding-top: calc(7svh + env(safe-area-inset-top));
+  }
+}
+
+.gh-hero-content::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(92vw, 680px);
+  height: 120%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 248, 233, 0.85),
+    rgba(247, 235, 216, 0.48) 55%,
+    rgba(247, 235, 216, 0)
+  );
+  z-index: -1;
+}
+
+.gh-h-occ {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(13px, 3.7vw, 16.5px);
+  letter-spacing: 0.26em;
+  padding-left: 0.26em;
+  color: #511E30;
+  line-height: 1.55;
+  max-width: 380px;
+  text-wrap: balance;
+}
+
+.gh-hdiv {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 1.4vh 0 0.4vh;
+}
+
+.gh-hdiv i {
+  display: block;
+  width: 86px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C49A50);
+}
+
+.gh-hdiv i:last-child {
+  background: linear-gradient(90deg, #C49A50, transparent);
+}
+
+.gh-hdiv svg {
+  width: 12px;
+  height: 11px;
+}
+
+.gh-h-name {
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: clamp(38px, 6.2vh, 58px);
+  line-height: 1.28;
+  padding: 0.16em 0.3em 0.12em;
+  white-space: nowrap;
+}
+
+.gh-gold2 {
+  background-image: linear-gradient(
+    100deg,
+    #391421 0%,
+    #511E30 22%,
+    #C49A50 36%,
+    #511E30 52%,
+    #391421 70%,
+    #C49A50 86%,
+    #391421 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 248, 233, 0.85))
+    drop-shadow(0 2px 10px rgba(247, 235, 216, 0.95));
+}
+
+.gh-h-nick {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(14px, 2.2vh, 17px);
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  color: #511E30;
+  margin-top: -0.3vh;
+}
+
+.gh-h-weds {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(13px, 2vh, 16px);
+  letter-spacing: 0.42em;
+  color: #C49A50;
+  margin: 1.5vh 0 0.3vh;
+}
+
+.gh-h-weds span {
+  padding-left: 0.42em;
+}
+
+.gh-h-weds i {
+  display: block;
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C49A50);
+}
+
+.gh-h-weds i:last-child {
+  background: linear-gradient(90deg, #C49A50, transparent);
+}
+
+.gh-hi {
+  opacity: 0;
+}
+
+.gh-hero.gh-awake .gh-hi {
+  animation: ghRise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) both;
+}
+
+.gh-hero.gh-awake .gh-h-name {
+  animation:
+    ghWrite 2s cubic-bezier(0.45, 0.05, 0.25, 1) var(--d, 0s) both,
+    ghShine 5s ease-in-out calc(var(--d, 0s) + 2s) infinite alternate;
+}
+
+@keyframes ghRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ghWrite {
+  from {
+    opacity: 1;
+    -webkit-clip-path: inset(-15% 100% -15% 0);
+    clip-path: inset(-15% 100% -15% 0);
+  }
+  to {
+    opacity: 1;
+    -webkit-clip-path: inset(-15% 0 -15% 0);
+    clip-path: inset(-15% 0 -15% 0);
+  }
+}
+
+.gh-scroll-cue {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: max-content;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #fff;
+  text-decoration: none;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.32em;
+  padding-left: 0.32em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+}
+
+.gh-scroll-cue svg {
+  animation: ghBob 1.7s ease-in-out infinite;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.6));
+}
+
+@keyframes ghBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- Hero Corner Red-Rose Florals & Continuous Falling Petals ---------- */
+.gh-floral-canopy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.gh-canopy-img {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  filter:
+    drop-shadow(0 8px 18px rgba(57, 20, 33, 0.28))
+    drop-shadow(0 2px 6px rgba(28, 8, 15, 0.22));
+  animation: ghCanopyBreeze 7.5s ease-in-out infinite;
+}
+
+.gh-corner-floral {
+  position: absolute;
+  top: -2px;
+  width: clamp(118px, 31vw, 175px);
+  height: auto;
+}
+
+.gh-corner-floral-left {
+  left: -4px;
+  transform-origin: top left;
+  -webkit-mask-image: radial-gradient(ellipse 98% 95% at 0% 0%, #000 62%, transparent 96%);
+  mask-image: radial-gradient(ellipse 98% 95% at 0% 0%, #000 62%, transparent 96%);
+}
+
+.gh-corner-floral-right {
+  right: -4px;
+  transform-origin: top right;
+  -webkit-mask-image: radial-gradient(ellipse 98% 95% at 100% 0%, #000 62%, transparent 96%);
+  mask-image: radial-gradient(ellipse 98% 95% at 100% 0%, #000 62%, transparent 96%);
+}
+
+@media (min-width: 768px) {
+  .gh-corner-floral {
+    width: clamp(185px, 24vw, 340px);
+  }
+}
+
+@keyframes ghCanopyBreeze {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(2px) scale(1.008);
+  }
+}
+
+.gh-hero-petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gh-hero-petals-back {
+  z-index: 2;
+}
+
+.gh-hero-petals-front {
+  z-index: 4;
+}
+
+.gh-hero-petal {
+  position: absolute;
+  top: -36px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 3px 5px rgba(57, 20, 33, 0.26));
+  animation: ghRosePetalFall var(--fall-dur, 12s) linear var(--fall-delay, 0s) infinite;
+}
+
+.gh-petal-blurred {
+  filter: blur(1.4px) drop-shadow(0 4px 7px rgba(57, 20, 33, 0.2));
+}
+
+.gh-petal-desktop-only {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .gh-petal-desktop-only {
+    display: block;
+  }
+}
+
+@keyframes ghRosePetalFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -4vh, 0) rotate(var(--rot-start, 0deg)) scaleY(var(--petal-sy, 0.85));
+  }
+  8% {
+    opacity: var(--petal-alpha, 0.86);
+  }
+  30% {
+    transform:
+      translate3d(var(--drift-a, 18px), 30vh, 0)
+      rotate(var(--rot-a, 65deg))
+      scaleY(0.95);
+  }
+  58% {
+    transform:
+      translate3d(var(--drift-b, -16px), 65vh, 0)
+      rotate(var(--rot-mid, 160deg))
+      scaleY(0.72);
+  }
+  88% {
+    opacity: var(--petal-alpha, 0.84);
+  }
+  100% {
+    opacity: 0;
+    transform:
+      translate3d(var(--drift-c, 28px), 112vh, 0)
+      rotate(var(--rot-end, 320deg))
+      scaleY(var(--petal-sy, 0.85));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-photo-img,
+  .gh-bk,
+  .gh-sun,
+  .gh-fairy,
+  .gh-tap,
+  .gh-scroll-cue svg,
+  .gh-canopy-img {
+    animation: none !important;
+  }
+}

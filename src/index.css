@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --burgundy-primary: #511e30;
+    --burgundy-deep: #391421;
+    --burgundy-secondary: #682b40;
+    --ivory-warm: #fff7e8;
+    --cream-soft: #f8eedc;
+    --gold-antique: #c49a50;
+    --gold-champagne: #dfc38b;
+    --gold-deep: #9a7432;
+    --text-dark: #40242a;
+    --text-light: #fff8ee;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #511e30;
+    color: #40242a;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* Custom Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #391421;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9a7432 0%, #c49a50 50%, #dfc38b 100%);
+  border-radius: 9999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Metallic Champagne Gold Text Gradient */
+.text-gold-foil {
+  background: linear-gradient(
+    110deg,
+    #9a7432 0%,
+    #fff8ee 24%,
+    #c49a50 48%,
+    #dfc38b 72%,
+    #9a7432 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.animate-gold-foil {
+  animation: foilSweep 5s linear infinite;
+}
+
+@keyframes foilSweep {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+/* Royal Burgundy Background with Repeating Low-Opacity Islamic Geometric Pattern */
+.bg-royal-burgundy {
+  background-color: #511e30;
+  background-image:
+    radial-gradient(ellipse at 50% 25%, rgba(104, 43, 64, 0.52), rgba(57, 20, 33, 0.85) 75%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23DFC38B' stroke-opacity='0.10' stroke-width='0.85'%3E%3Cpolygon points='48,6 60,36 90,48 60,60 48,90 36,60 6,48 36,36'/%3E%3Cpolygon points='48,18 69,27 78,48 69,69 48,78 27,69 18,48 27,27'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3Cpath d='M0,0 L20,20 M96,0 L76,20 M0,96 L20,76 M96,96 L76,76'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 96px 96px;
+}
+
+.bg-deep-burgundy {
+  background-color: #391421;
+  background-image:
+    radial-gradient(ellipse at 50% 20%, rgba(104, 43, 64, 0.42), rgba(57, 20, 33, 0.96) 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23DFC38B' stroke-opacity='0.09' stroke-width='0.85'%3E%3Cpolygon points='48,6 60,36 90,48 60,60 48,90 36,60 6,48 36,36'/%3E%3Cpolygon points='48,18 69,27 78,48 69,69 48,78 27,69 18,48 27,27'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3Cpath d='M0,0 L20,20 M96,0 L76,20 M0,96 L20,76 M96,96 L76,76'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 96px 96px;
+}
+
+/* Warm Ivory Embossed Stationery Surface */
+.bg-stationery-ivory {
+  background-color: #fff7e8;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(223, 195, 139, 0.22), transparent 60%),
+    radial-gradient(circle at 50% 100%, rgba(196, 154, 80, 0.14), transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23C49A50' stroke-opacity='0.10' stroke-width='0.8'%3E%3Cpath d='M40 4 L50 30 L76 40 L50 50 L40 76 L30 50 L4 40 L30 30 Z'/%3E%3Ccircle cx='40' cy='40' r='14' stroke-opacity='0.08'/%3E%3Cpath d='M0 0 L14 14 M80 0 L66 14 M0 80 L14 66 M80 80 L66 66' stroke-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 80px 80px;
+}
+
+/* Embossed Luxury Ivory Wedding Stationery Card */
+.stationery-card {
+  position: relative;
+  background: linear-gradient(175deg, #fff8ee 0%, #fff7e8 52%, #f8eedc 100%);
+  border: 1.5px solid rgba(196, 154, 80, 0.62);
+  box-shadow:
+    0 28px 65px -20px rgba(57, 20, 33, 0.24),
+    0 6px 18px -6px rgba(57, 20, 33, 0.12),
+    inset 0 0 0 6px rgba(255, 247, 232, 0.92),
+    inset 0 0 0 7px rgba(196, 154, 80, 0.34);
+}
+
+.burgundy-card-border {
+  position: relative;
+  border: 1px solid rgba(223, 195, 139, 0.45);
+  box-shadow:
+    0 28px 70px -20px rgba(57, 20, 33, 0.78),
+    inset 0 0 0 5px rgba(81, 30, 48, 0.85),
+    inset 0 0 0 6px rgba(196, 154, 80, 0.32);
+}
+
+/* Aged Royal Parchment Scroll Surface */
+.parchment-scroll-surface {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 248, 238, 0.72), transparent 72%),
+    linear-gradient(180deg, #ead7b7 0%, #fff8ee 9%, #fff7e8 50%, #fff8ee 91%, #e8d3b0 100%);
+  border-left: 2px solid rgba(196, 154, 80, 0.62);
+  border-right: 2px solid rgba(196, 154, 80, 0.62);
+  box-shadow:
+    inset 12px 0 22px -12px rgba(154, 116, 50, 0.22),
+    inset -12px 0 22px -12px rgba(154, 116, 50, 0.22),
+    0 24px 55px -16px rgba(57, 20, 33, 0.28);
+}
+
+/* High-Contrast Metallic Antique-Gold Numerals on Ivory */
+.text-gold-numeral {
+  background: linear-gradient(170deg, #9a7432 0%, #c49a50 45%, #8a6424 78%, #6d4c17 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Arabic RTL Calligraphy refinements */
+.arabic-calligraphy {
+  font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 1.95;
+}
+
+/* 3D Perspective Utilities for Luxury Wedding Envelope & Cards */
+.perspective-royal {
+  perspective: 1800px;
+}
+
+.envelope-stage-3d {
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.envelope-flap-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes goldLightSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-gold-light-sweep {
+  animation: goldLightSweep 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Swaying Lantern Keyframe */
+@keyframes lanternSway {
+  0%, 100% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+.animate-lantern {
+  transform-origin: top center;
+  animation: lanternSway 5.2s ease-in-out infinite;
+}
+
+/* Floating Petal Keyframes */
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  88% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 45px), 108vh, 0) rotate(var(--spin-deg, 420deg));
+    opacity: 0;
+  }
+}
+
+.floating-petal {
+  animation: petalDrift var(--petal-dur, 14s) linear infinite;
+  animation-delay: var(--petal-delay, 0s);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-gold-foil,
+  .animate-lantern,
+  .floating-petal,
+  .animate-shimmer,
+  .animate-float-slow,
+  .animate-pulse-glow,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+}
